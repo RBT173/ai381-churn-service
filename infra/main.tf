@@ -33,6 +33,12 @@ resource "azurerm_container_app_environment" "env" {
   resource_group_name        = azurerm_resource_group.lab.name
   log_analytics_workspace_id = azurerm_log_analytics_workspace.logs.id
   tags                       = local.tags
+
+  # Azure adds this default profile by itself, so the code declares it too
+  workload_profile {
+    name                  = "Consumption"
+    workload_profile_type = "Consumption"
+  }
 }
 
 # TODO 3: the Container App running the image CI built in Lab 3
@@ -41,6 +47,7 @@ resource "azurerm_container_app" "api" {
   container_app_environment_id = azurerm_container_app_environment.env.id
   resource_group_name          = azurerm_resource_group.lab.name
   revision_mode                = "Single"
+  workload_profile_name        = "Consumption"
   tags                         = local.tags
 
   template {
