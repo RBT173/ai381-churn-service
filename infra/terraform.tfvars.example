@@ -1,0 +1,7 @@
+# Copy to terraform.tfvars (never committed) and check every line.
+owner        = "RBT173"
+prefix       = "ai381-rbt173"
+location     = "swedencentral"
+image        = "ghcr.io/rbt173/ai381-churn-service" # CHANGE if your Lab 3 image has another name
+image_tag    = "<short-commit-sha>"                 # CHANGE: the 7-character SHA of your Lab 3 image
+budget_email = "rzbatta23@cit.just.edu.jo"

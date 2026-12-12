@@ -10,3 +10,8 @@ artifacts/*
 mlflow.db
 mlruns/
 mlartifacts/
+.terraform/
+*.tfstate*
+*.tfvars
+backend.hcl
+tfplan
