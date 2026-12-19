@@ -12,4 +12,4 @@ resources:
 images:
   - name: churn-api
     newName: ghcr.io/rbt173/ai381-churn-service
-    newTag: c981e193434893c45e00ddeba119dcab73cf0c6d
+    newTag: 51331f0859953ba1909ee2935ab94856e4ad304f
