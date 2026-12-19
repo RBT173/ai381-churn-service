@@ -10,4 +10,4 @@ spec:
     - type: Resource
       resource:
         name: cpu
-        target: {type: Utilization, averageUtilization: 60}   # % of the 100m CPU request
+        target: {type: Utilization, averageUtilization: 60} 
