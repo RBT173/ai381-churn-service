@@ -75,3 +75,4 @@ def predict(customer: Customer):
     p = float(model.predict_proba(X)[0, 1])
     PREDICTIONS.observe(p)
     return {"churn_probability": round(p, 3), "model_version": meta.get("model_version")}
+# lab5 demo
