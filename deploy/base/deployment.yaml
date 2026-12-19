@@ -4,7 +4,6 @@ metadata:
   name: churn-api
   labels: {app: churn-api}
 spec:
-  replicas: 2
   revisionHistoryLimit: 5
   strategy:
     type: RollingUpdate
