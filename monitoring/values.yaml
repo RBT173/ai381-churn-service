@@ -1,0 +1,20 @@
+# kube-prometheus-stack settings for minikube (Lab 5)
+grafana:
+  adminPassword: change-me-in-class
+prometheus:
+  prometheusSpec:
+    # pick up every ServiceMonitor / PrometheusRule labelled release: monitoring, in any namespace
+    serviceMonitorSelectorNilUsesHelmValues: false
+    ruleSelectorNilUsesHelmValues: false
+    retention: 2d
+    resources:
+      requests: {cpu: 100m, memory: 400Mi}
+alertmanager:
+  alertmanagerSpec:
+    resources:
+      requests: {cpu: 10m, memory: 64Mi}
+# minikube does not expose these control-plane endpoints; turning them off avoids false alerts
+kubeEtcd: {enabled: false}
+kubeScheduler: {enabled: false}
+kubeControllerManager: {enabled: false}
+kubeProxy: {enabled: false}
