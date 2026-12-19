@@ -5,6 +5,9 @@ on:
     branches: [main]
   push:
     branches: [main]
+    # a commit that only changes deploy/ (the gitops-bump commit, or a bad/rolled-back release)
+    # must not build a new image, or CI and gitops-bump would trigger each other forever
+    paths-ignore: ["deploy/**"]
 
 permissions:
   contents: read

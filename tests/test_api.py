@@ -52,3 +52,10 @@ def test_prediction_is_deterministic():
     a = client.post("/predict", json=VALID).json()
     b = client.post("/predict", json=VALID).json()
     assert a == b
+
+def test_metrics_exposed():
+    client.post("/predict", json=VALID)
+    body = client.get("/metrics").text
+    assert 'http_requests_total{method="POST",path="/predict",status="200"}' in body
+    assert "http_request_duration_seconds_bucket" in body
+    assert "churn_prediction_probability_bucket" in body
