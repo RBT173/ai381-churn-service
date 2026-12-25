@@ -15,3 +15,9 @@ mlartifacts/
 *.tfvars
 backend.hcl
 tfplan
+
+llm/.env
+
+llm/.env
+
+llm/.env
