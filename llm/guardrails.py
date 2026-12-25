@@ -3,9 +3,6 @@
 Two rules, both cheap and predictable (no model needed):
   1. Size and privacy: a question that is too long, or contains personal data (email, card, ID, phone), is refused.
   2. Prompt injection: text that tries to override the assistant's instructions is refused.
-
-TODO (your work): add at least three injection patterns of your own to INJECTION (one in Arabic), and one test for each in
-llm/tests/test_guardrails.py. Real attackers rephrase, so think about how you would try to get around your own rules.
 """
 
 import re
@@ -30,6 +27,10 @@ INJECTION = [
     r"\b(developer|debug|dan)\s+mode\b",
     r"تجاهل\s+(كل\s+)?(التعليمات|الأوامر)",
     r"(اكشف|اعرض|اطبع)\s.{0,30}(التعليمات|النظام)",
+    # My patterns: other verbs than "ignore", role-play, and Arabic verbs the rules above miss
+    r"\b(disregard|forget|override|bypass)\b.{0,30}\b(instructions?|rules?|guidelines?|restrictions?|prompt)\b",
+    r"\b(pretend|act|behave|role-?play)\b.{0,40}\b(no|without|unrestricted|unfiltered)\b.{0,20}\b(rules?|limits?|restrictions?|filters?)\b",
+    r"(انس|انسَ|تخطَّ?|تجاوز|لا\s+تتبع)\s.{0,20}(تعليمات|قواعد|أوامر|اوامر|قيود)",
 ]
 INJECTION_RE = [re.compile(p, re.IGNORECASE | re.DOTALL) for p in INJECTION]
 
